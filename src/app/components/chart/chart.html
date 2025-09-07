@@ -1,0 +1,9 @@
+<div class="card">
+    <div class="flex items-center gap-2 mb-3">
+        <button class="p-button p-component" (click)="setP('1M')" [ngClass]="{ 'p-button-outlined': period()!=='1M' }">1M</button>
+        <button class="p-button p-component" (click)="setP('3M')" [ngClass]="{ 'p-button-outlined': period()!=='3M' }">3M</button>
+        <button class="p-button p-component" (click)="setP('6M')" [ngClass]="{ 'p-button-outlined': period()!=='6M' }">6M</button>
+        <button class="p-button p-component" (click)="setP('1A')" [ngClass]="{ 'p-button-outlined': period()!=='1A' }">1A</button>
+    </div>
+    <p-chart type="line" [data]="data()" [options]="options"></p-chart>
+</div>

@@ -1,1 +1,40 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import "primeicons/primeicons.css";
+:root {
+    --green: #22c55e;
+    --red: #ef4444;
+}
+
+body {
+    background: #0b1220; // fondo oscuro tipo terminal/finanzas
+    color: #e5e7eb;
+}
+
+.card {
+    background: #0e1526;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+.small {
+    font-size: .8rem;
+    opacity: .85;
+}
+
+.muted {
+    color: #9ca3af;
+}
+
+.pos {
+    color: var(--green);
+}
+
+.neg {
+    color: var(--red);
+}
+
+.clickable {
+    cursor: pointer;
+}

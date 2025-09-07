@@ -1,0 +1,11 @@
+<div class="instrument-item" (click)="selectInstrument()">
+    <span class="symbol">{{ instrument.shortName }}</span>
+    <span class="price">{{ instrument.lastPrice | number:'1.2-2' }}</span>
+    <span class="change" [ngClass]="{
+          'positive': instrument.pctDay > 0,
+          'negative': instrument.pctDay < 0,
+          'neutral': instrument.pctDay === 0
+        }">
+    {{ instrument.pctDay | number:'1.2-2' }}%
+  </span>
+</div>
