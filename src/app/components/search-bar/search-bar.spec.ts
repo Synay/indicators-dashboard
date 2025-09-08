@@ -1,23 +1,25 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { SearchBar } from './search-bar';
+import { State } from '../../services/state';
+import { Instrument } from '../../models/models';
+
+class FakeState {
+  constituents() { return [{ shortName:'IPSA', name:'IPSA' } as Instrument]; }
+  selectInstrument(inst: Instrument) {}
+}
 
 describe('SearchBar', () => {
-  let component: SearchBar;
-  let fixture: ComponentFixture<SearchBar>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [SearchBar]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(SearchBar);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [SearchBar],
+      providers: [{ provide: State, useClass: FakeState }]
+    });
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('filters suggestions', () => {
+    const fixture = TestBed.createComponent(SearchBar);
+    const comp = fixture.componentInstance;
+    comp.complete({ query: 'ip' } as any);
+    expect(comp.filtered.length).toBe(1);
   });
 });

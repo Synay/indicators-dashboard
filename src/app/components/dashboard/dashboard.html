@@ -1,20 +1,16 @@
-<div class="container">
-    <app-search-bar></app-search-bar>
-    <div class="header card">
-        <app-header></app-header>
-    </div>
+<app-search-bar class="card"></app-search-bar>
+<app-header class="card"></app-header>
 
-    <div class="grid">
-        <div class="card">
-            <app-tab></app-tab>
-            <app-chart></app-chart>
-        </div>
-        <div class="card">
-            <app-summary></app-summary>
-        </div>
-    </div>
-
+<div class="grid">
     <div class="card">
-        <app-instrument-list></app-instrument-list>
+        <app-tab></app-tab>
+        <app-chart></app-chart>
     </div>
+    <div class="card">
+        <app-summary></app-summary>
+    </div>
+</div>
+
+<div class="card">
+    <app-instrument-list></app-instrument-list>
 </div>

@@ -14,11 +14,6 @@ export class InstrumentList {
   instruments = signal<Instrument[]>([]);
 
   constructor(private store: State) {
-    // 👇 efecto que sincroniza la lista de instrumentos
-    effect(() => {
-      this.instruments.set(this.store.filteredBySearch());
-    });
+    effect(() => { this.instruments.set(this.store.filteredBySearch()); });
   }
-
-  ngOnInit(): void {} 
 }

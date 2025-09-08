@@ -7,8 +7,6 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class State {
-
-
   readonly indexCode = signal<string>('IPSA');
   readonly period = signal<Period>('1M');
   readonly constituents = signal<Instrument[]>([]);
@@ -20,81 +18,87 @@ export class State {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
 
-
-  // Derivados
+  // derived
   readonly filteredBySearch = signal<Instrument[]>([]);
-
-  readonly headerTitle = computed(() => {
-    const s = this.summary();
-    return s ? s.info.shortName : this.indexCode();
-  });
+  readonly headerTitle = computed(() => this.summary()?.info.shortName ?? this.indexCode());
   readonly headerPrice = computed(() => this.summary()?.price.lastPrice ?? this.selectedInstrument()?.lastPrice ?? 0);
   readonly headerPerfAbs = computed(() => this.summary()?.price.performanceAbsolute ?? this.selectedInstrument()?.performanceAbsolute ?? 0);
   readonly headerPerfRel = computed(() => this.summary()?.price.performanceRelative ?? this.selectedInstrument()?.performanceRelative ?? 0);
 
-
   constructor(private api: Data) {
-    // cargar constituyentes al inicio
     this.loadConstituents();
 
-
-    // cuando cambia el instrumento seleccionado, cargamos resumen + historia
+    // when index or selection changes -> refresh summary & history
     effect(() => {
-      const inst = this.selectedInstrument();
-      const code = inst?.codeInstrument ?? this.indexCode();
+      const selected = this.selectedInstrument();
+      const code = selected?.codeInstrument ?? this.indexCode();
       this.loadSummary(code);
       this.loadHistory(code);
     });
   }
 
-
+  // actions
   loadConstituents() {
     this.loading.set(true);
     this.api.getConstituents(this.indexCode())
       .pipe(tap(() => this.error.set(null)))
       .subscribe({
         next: (res) => {
-          this.constituents.set(res.data.constituents);
-          this.filteredBySearch.set(res.data.constituents);
-          console.log((this.filteredBySearch))
-          // seleccionar el primero por defecto
-          if (!this.selectedInstrument()) {
-            this.selectedInstrument.set(res.data.constituents[0] ?? null);
+          const list = res.data.constituents;
+          this.constituents.set(list);
+          this.filteredBySearch.set(list);
+          if (!this.selectedInstrument() && list.length) {
+            this.selectedInstrument.set(list[0]);
           }
           this.loading.set(false);
         },
-        error: (e) => { this.error.set('Error cargando constituyentes'); this.loading.set(false); }
+        error: (e) => {
+          this.error.set('Error cargando constituyentes');
+          this.loading.set(false);
+        }
       });
   }
 
-
   setSearch(term: string) {
-    const list = this.constituents();
     const t = term.toLowerCase();
-    this.filteredBySearch.set(
-      !t ? list : list.filter(i => (i.name + i.shortName + i.codeInstrument).toLowerCase().includes(t))
-    );
+    this.filteredBySearch.set(this.constituents().filter(i =>
+      i.shortName.toLowerCase().includes(t) ||
+      i.name.toLowerCase().includes(t)
+    ));
   }
 
+  selectInstrument(inst: Instrument) {
+    this.selectedInstrument.set(inst);
+  }
 
-  setPeriod(p: Period) { this.period.set(p); }
+  setPeriod(p: Period) {
+    this.period.set(p);
+  }
 
-
-  selectInstrument(i: Instrument) { this.selectedInstrument.set(i); }
-
-
+  // data loading helpers
   private loadSummary(code: string) {
     this.api.getSummary(code).subscribe({
-      next: (res) => { this.summary.set(res.data); },
-      error: () => { this.summary.set(null); }
+      next: (res) => this.summary.set(res.data),
+      error: () => this.summary.set(null)
     });
   }
 
-
   private loadHistory(code: string) {
-    this.api.getHistory(code).subscribe({
-      next: (res) => { this.history.set(res.data.chart); },
-      error: () => { this.history.set([]); }
-    });
+  this.api.getHistory(code).subscribe({
+    next: (res) => {
+      //console.log('History response:', res.data.chart);
+      this.history.set(res.data.chart);
+    },
+    error: () => this.history.set([])
+  });
+}
+
+  // view helpers
+  pointsForCurrentPeriod() {
+    const daysByPeriod: Record<Period, number> = { '1M': 22, '3M': 66, '6M': 132, '1A': 264 };
+    const take = daysByPeriod[this.period()];
+    const hist = this.history();
+    if (hist.length <= take) return hist;
+    return hist.slice(hist.length - take);
   }
 }

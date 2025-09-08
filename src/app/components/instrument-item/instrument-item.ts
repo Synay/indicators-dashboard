@@ -13,9 +13,6 @@ export class InstrumentItem {
   @Input() instrument!: Instrument;
 
   constructor(private store: State) {}
-
-  selectInstrument() {
-    this.store.selectInstrument(this.instrument);
-  }
-
+  
+  selectInstrument() { this.store.selectInstrument(this.instrument); }
 }

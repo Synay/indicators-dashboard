@@ -1,23 +1,28 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { Header } from './header';
+import { State } from '../../services/state';
+import { signal } from '@angular/core';
 
-describe('Header', () => {
-  let component: Header;
-  let fixture: ComponentFixture<Header>;
+class FakeState {
+  headerTitle = signal('IPSA');
+  headerPrice = signal(6500);
+  headerPerfAbs = signal(10);
+  headerPerfRel = signal(0.15);
+}
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Header]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(Header);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+describe('HeaderComponent', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [Header],
+      providers: [{ provide: State, useClass: FakeState }]
+    });
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders header values from signals', () => {
+    const fixture = TestBed.createComponent(Header);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('IPSA');
+    expect(el.textContent).toContain('10');
   });
 });

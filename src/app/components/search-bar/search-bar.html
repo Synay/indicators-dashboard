@@ -1,11 +1,8 @@
-<p-autoComplete [(ngModel)]="selected" [suggestions]="filtered" optionLabel="shortName" (completeMethod)="filter($event)" (onSelect)="onSelect($event)" placeholder="Buscar instrumento..." [forceSelection]="true" [dropdown]="true" [minLength]="1">
-    <!-- cómo se ven las sugerencias -->
-    <ng-template let-instrument pTemplate="item">
-        <div class="flex justify-between w-full">
-            <span>{{ instrument.shortName }}</span>
-            <span class="text-gray-500">
-                {{ instrument.lastPrice | number:'1.0-2' }}
-            </span>
+<p-autoComplete [(ngModel)]="selected" [suggestions]="filtered" (completeMethod)="complete($event)" (onSelect)="onSelect($event)" optionLabel="shortName" [dropdown]="true" [forceSelection]="true" placeholder="Busca un instrumento (ej: AGUAS-A, BCI, CAP)">
+    <ng-template let-item pTemplate="item">
+        <div style="display:flex; justify-content:space-between; width:100%;">
+            <span>{{ item.shortName }}</span>
+            <span class="muted small">{{ item.lastPrice | number:'1.0-2' }}</span>
         </div>
     </ng-template>
 </p-autoComplete>

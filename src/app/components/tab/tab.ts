@@ -10,15 +10,15 @@ import { State } from '../../services/state';
   styleUrl: './tab.scss'
 })
 export class Tab {
-  store = inject(State);
+    private store = inject(State);
   items: MenuItem[] = [
-    { label: 'IPSA', command: () => this.onChange('IPSA') },
-    { label: 'IGPA', command: () => this.onChange('IGPA') },
-    { label: 'NASDAQ', command: () => this.onChange('NASDAQ') },
-    { label: 'DOW JONES', command: () => this.onChange('DJI') },
-    { label: 'SP/BVL', command: () => this.onChange('SPBVL') },
+    { label: 'IPSA', command: () => this.select('IPSA') },
+    { label: 'IGPA', command: () => this.select('IGPA') },
+    { label: 'NASDAQ', command: () => this.select('NASDAQ') },
+    { label: 'DOW JONES', command: () => this.select('DJI') },
+    { label: 'SP/BVL', command: () => this.select('SPBVL') },
   ];
-  onChange(code: string) {
+  select(code: string) {
     this.store.indexCode.set(code);
     this.store.loadConstituents();
   }

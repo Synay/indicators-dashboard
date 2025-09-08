@@ -1,23 +1,24 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { Summary } from './summary';
+import { State } from '../../services/state';
+import { signal } from '@angular/core';
+
+class FakeState {
+  summary = signal<any>({ info:{ marketName:'Bolsa' }, price: { maxDay:1, minDay:1, max52W:1, min52W:1, volumeMoney:1 } });
+}
 
 describe('Summary', () => {
-  let component: Summary;
-  let fixture: ComponentFixture<Summary>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Summary]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(Summary);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [Summary],
+      providers: [{ provide: State, useClass: FakeState }]
+    });
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders summary', () => {
+    const fixture = TestBed.createComponent(Summary);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('Bolsa');
   });
 });

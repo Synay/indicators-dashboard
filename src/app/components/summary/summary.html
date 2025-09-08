@@ -1,36 +1,11 @@
-<div class="card" *ngIf="store.summary() as s">
-    <div class="grid md:grid-cols-2 gap-4">
-        <div>
-            <div class="muted small">Mercado</div>
-            <div>{{ s.info.marketName }}</div>
-        </div>
-        <div>
-            <div class="muted small">Apertura</div>
-            <div>{{ s.price.openPrice | number:'1.0-2' }}</div>
-        </div>
-        <div>
-            <div class="muted small">Cierre Anterior</div>
-            <div>{{ s.price.closePrice | number:'1.0-2' }}</div>
-        </div>
-        <div>
-            <div class="muted small">Máximo Día</div>
-            <div>{{ s.price.maxDay | number:'1.0-2' }}</div>
-        </div>
-        <div>
-            <div class="muted small">Mínimo Día</div>
-            <div>{{ s.price.minDay | number:'1.0-2' }}</div>
-        </div>
-        <div>
-            <div class="muted small">52 Semanas</div>
-            <div>Min {{ s.price.min52W | number:'1.0-2' }} • Max {{ s.price.max52W | number:'1.0-2' }}</div>
-        </div>
-        <div>
-            <div class="muted small">30D</div>
-            <div [ngClass]="s.price.pct30D >= 0 ? 'pos' : 'neg'">{{ s.price.pct30D | number:'1.2-2' }}%</div>
-        </div>
-        <div>
-            <div class="muted small">Año a la fecha</div>
-            <div [ngClass]="s.price.pctRelCY >= 0 ? 'pos' : 'neg'">{{ s.price.pctRelCY | number:'1.2-2' }}%</div>
-        </div>
+<div *ngIf="store.summary() as s">
+    <div class="small muted">Bolsa: {{ s.info.marketName }}</div>
+    <div class="flex" style="display:flex; gap:16px; flex-wrap:wrap;">
+        <div>Máximo Día: <b>{{ s.price.maxDay | number:'1.0-2' }}</b></div>
+        <div>Mínimo Día: <b>{{ s.price.minDay | number:'1.0-2' }}</b></div>
+        <div>Máximo 52s: <b>{{ s.price.max52W | number:'1.0-2' }}</b></div>
+        <div>Mínimo 52s: <b>{{ s.price.min52W | number:'1.0-2' }}</b></div>
+        <div>Volumen: <b>{{ s.price.volumeMoney | number:'1.0-0' }}</b></div>
     </div>
 </div>
+<div *ngIf="!store.summary()">Sin datos de resumen</div>

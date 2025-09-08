@@ -1,11 +1,11 @@
-<div class="card flex items-center justify-between gap-4">
+<div class="flex items-center justify-between" style="display:flex; align-items:center; justify-content:space-between;">
     <div>
-        <div class="text-xl font-semibold">{{ title() }}</div>
-        <div class="small muted">Chile • Último: {{ price() | number:'1.0-2' }}</div>
+        <div class="text-xl" style="font-weight:600;">{{ title() }}</div>
+        <div class="small muted">Último: {{ price() | number:'1.0-2' }}</div>
     </div>
-    <div class="text-right">
-        <div [ngClass]="perfRel() >= 0 ? 'pos' : 'neg'" class="text-lg font-medium">
-            <i class="pi" [ngClass]="perfRel() >= 0 ? 'pi-arrow-up' : 'pi-arrow-down'"></i> {{ perfAbs() | number:'1.0-2' }} ({{ perfRel() | number:'1.2-2' }}%)
+    <div style="text-align:right;">
+        <div [ngClass]="perfRel() >= 0 ? 'pos' : 'neg'" class="text-lg" style="font-weight:500;">
+            <i class="pi" [ngClass]="perfRel() >= 0 ? 'pi-caret-up' : 'pi-caret-down'"></i> {{ perfAbs() | number:'1.0-2' }} ({{ perfRel() | number:'1.0-2' }}%)
         </div>
     </div>
 </div>

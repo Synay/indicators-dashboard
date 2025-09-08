@@ -1,23 +1,19 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { Tab } from './tab';
+import { State } from '../../services/state';
 
 describe('Tab', () => {
-  let component: Tab;
-  let fixture: ComponentFixture<Tab>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Tab]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(Tab);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [Tab],
+      providers: [{ provide: State, useValue: { indexCode: { set(){} }, loadConstituents(){} } }]
+    });
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('creates and changes index', () => {
+    const fix = TestBed.createComponent(Tab);
+    const comp = fix.componentInstance;
+    comp.select('IPSA');
+    expect(comp).toBeTruthy();
   });
 });

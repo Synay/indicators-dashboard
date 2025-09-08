@@ -1,11 +1,8 @@
-<div class="instrument-item" (click)="selectInstrument()">
-    <span class="symbol">{{ instrument.shortName }}</span>
-    <span class="price">{{ instrument.lastPrice | number:'1.2-2' }}</span>
-    <span class="change" [ngClass]="{
-          'positive': instrument.pctDay > 0,
-          'negative': instrument.pctDay < 0,
-          'neutral': instrument.pctDay === 0
-        }">
-    {{ instrument.pctDay | number:'1.2-2' }}%
-  </span>
+<div class="row" (click)="selectInstrument()" style="display:grid; grid-template-columns: 120px 1fr 100px 90px 90px 90px; gap:8px; padding:8px; border-bottom:1px solid rgba(255,255,255,.06);">
+    <div class="muted">{{ instrument.shortName }}</div>
+    <div>{{ instrument.name }}</div>
+    <div class="text-right">{{ instrument.lastPrice | number:'1.0-2' }}</div>
+    <div class="text-right" [ngClass]="instrument.pctDay >= 0 ? 'pos':'neg'">{{ instrument.pctDay | number:'1.0-2' }}%</div>
+    <div class="text-right" [ngClass]="instrument.pct30D >= 0 ? 'pos':'neg'">{{ instrument.pct30D | number:'1.0-2' }}%</div>
+    <div class="text-right" [ngClass]="instrument.pctCY >= 0 ? 'pos':'neg'">{{ instrument.pctCY | number:'1.0-2' }}%</div>
 </div>
