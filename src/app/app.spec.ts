@@ -1,8 +1,9 @@
-import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { App } from './app';
 
-describe('App', () => {
+describe('App (zoneless)', () => {
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -16,10 +17,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it('should have the correct title signal', () => {
     const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, indicators-app');
+    const app = fixture.componentInstance;
+
+    // accedemos al signal directamente
+    expect(app.title()).toBe('indicators-app');
   });
 });

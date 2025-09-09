@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { Chart } from './chart';
 import { State } from '../../services/state';
-import { signal } from '@angular/core';
 
 // Fake State para pruebas
 class FakeState {
@@ -19,20 +19,20 @@ class FakeState {
   }
 }
 
-describe('ChartComponent (zoneless)', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      imports: [Chart], // <--- standalone component
-      providers: [{ provide: State, useClass: FakeState }],
-    });
+describe('ChartComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Chart], // standalone component
+      providers: [
+        { provide: State, useClass: FakeState },
+        provideZonelessChangeDetection() // igual que en App
+      ],
+    }).compileComponents();
   });
 
   it('creates and responds to period change', () => {
     const fixture = TestBed.createComponent(Chart);
     const comp = fixture.componentInstance;
-
-    // 🚨 importante: en zoneless no hay Zone.js
-    // pero igual puedes disparar la detección manualmente
     fixture.detectChanges();
 
     // estado inicial
@@ -40,7 +40,7 @@ describe('ChartComponent (zoneless)', () => {
 
     // cambiar el periodo
     comp.setP('3M');
-    fixture.detectChanges(); // fuerza refresh
+    fixture.detectChanges();
 
     expect(comp.period()).toBe('3M');
 

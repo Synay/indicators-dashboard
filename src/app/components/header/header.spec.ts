@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { Header } from './header';
 import { State } from '../../services/state';
-import { signal } from '@angular/core';
 
 class FakeState {
   headerTitle = signal('IPSA');
@@ -11,11 +11,14 @@ class FakeState {
 }
 
 describe('HeaderComponent', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [Header],
-      providers: [{ provide: State, useClass: FakeState }]
-    });
+      providers: [
+        { provide: State, useClass: FakeState },
+        provideZonelessChangeDetection() // 👈 igual que en App y Chart
+      ]
+    }).compileComponents();
   });
 
   it('renders header values from signals', () => {

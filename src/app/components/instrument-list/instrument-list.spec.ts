@@ -1,19 +1,21 @@
 import { TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { InstrumentList } from './instrument-list';
 import { State } from '../../services/state';
-import { signal } from '@angular/core';
-import { InstrumentItem } from '../instrument-item/instrument-item';
 
 class FakeState {
-  filteredBySearch = signal<any[]>([{shortName:'IPSA', name:'IPSA'}]);
+  filteredBySearch = signal<any[]>([{ shortName: 'IPSA', name: 'IPSA' }]);
 }
 
 describe('InstrumentList', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [InstrumentList],
-      providers: [{ provide: State, useClass: FakeState }]
-    });
+      providers: [
+        { provide: State, useClass: FakeState },
+        provideZonelessChangeDetection() // 👈 igual que los otros
+      ]
+    }).compileComponents();
   });
 
   it('renders rows from state', () => {
